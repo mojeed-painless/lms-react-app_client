@@ -5,7 +5,9 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import LogoutButton from '../components/common/LogoutButton';
 
-const API_URL = 'http://localhost:5000/api/courses'; 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5173';
+const API_URL = `${API_BASE}/api/courses`;
+
 
 // Helper component to display a single row for course management
 const CourseManagementRow = ({ course, onDelete }) => (

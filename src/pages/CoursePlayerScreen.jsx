@@ -5,8 +5,8 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import LogoutButton from '../components/common/LogoutButton';
 
-
-const API_URL = 'http://localhost:5000/api/courses';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5173';
+const API_URL = `${API_BASE}/api/courses`;
 
 const CoursePlayerScreen = () => {
     const { courseId } = useParams(); // Get courseId from URL (e.g., /course/123)

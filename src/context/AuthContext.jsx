@@ -6,8 +6,11 @@ import axios from 'axios';
 // 1. Create the Context object
 const AuthContext = createContext();
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 // Define the base URL for your backend API
-const API_URL = 'http://localhost:5000/api/users'; 
+const API_URL = `${API_BASE}/api/users`;
+
+
 
 // 2. Custom hook for easy access to the context
 export const useAuth = () => {
